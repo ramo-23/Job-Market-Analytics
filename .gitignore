@@ -1,3 +1,45 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output (frontend)
+market-analytics-frontend/dist
+market-analytics-frontend/tmp
+market-analytics-frontend/out-tsc
+market-analytics-frontend/bazel-out
+
+# Node (frontend)
+market-analytics-frontend/node_modules
+market-analytics-frontend/npm-debug.log
+market-analytics-frontend/yarn-error.log
+
+# IDEs and editors (frontend)
+market-analytics-frontend/.idea/
+market-analytics-frontend/.project
+market-analytics-frontend/.classpath
+market-analytics-frontend/.c9/
+market-analytics-frontend/*.launch
+market-analytics-frontend/.settings/
+market-analytics-frontend/*.sublime-workspace
+
+# Visual Studio Code (frontend)
+market-analytics-frontend/.vscode/*
+!market-analytics-frontend/.vscode/settings.json
+!market-analytics-frontend/.vscode/tasks.json
+!market-analytics-frontend/.vscode/launch.json
+!market-analytics-frontend/.vscode/extensions.json
+market-analytics-frontend/.history/*
+
+# Miscellaneous (frontend)
+/market-analytics-frontend/.angular/cache
+market-analytics-frontend/.sass-cache/
+market-analytics-frontend/connect.lock
+market-analytics-frontend/coverage
+market-analytics-frontend/libpeerconnection.log
+market-analytics-frontend/testem.log
+market-analytics-frontend/typings
+
+# System files (frontend)
+market-analytics-frontend/.DS_Store
+market-analytics-frontend/Thumbs.db
 # Python
 backend/venv/
 backend/__pycache__/

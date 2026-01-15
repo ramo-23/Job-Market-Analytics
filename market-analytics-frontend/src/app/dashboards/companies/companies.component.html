@@ -1,0 +1,24 @@
+<div class="p-6">
+  <h2 class="text-2xl font-semibold mb-4">Companies</h2>
+
+  <section>
+    <h3 class="text-lg font-medium mb-2">Top Companies</h3>
+    <ul class="space-y-2">
+      <li *ngFor="let c of (topCompanies$ | async)" class="bg-white p-3 rounded shadow flex items-center justify-between">
+        <div>
+          <div class="font-medium">{{ c.name }}</div>
+          <div class="text-sm text-gray-500">{{ c.city }}, {{ c.state }}</div>
+        </div>
+        <div class="text-right">
+          <div class="text-sm text-gray-500">Open Positions</div>
+          <div class="font-semibold">{{ c.openPositions || 0 }}</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-6">
+    <h3 class="text-lg font-medium mb-2">Company Size Distribution</h3>
+    <div class="border border-dashed rounded h-48 flex items-center justify-center text-gray-400">Size distribution chart placeholder</div>
+  </section>
+</div>
