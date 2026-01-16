@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { BaseChartDirective } from 'ng2-charts';
 import { Observable } from 'rxjs';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { SalaryByLocation, SalaryByRole } from '../../core/models/analytics.models';
@@ -7,7 +8,7 @@ import { SalaryByLocation, SalaryByRole } from '../../core/models/analytics.mode
 @Component({
   selector: 'app-salary',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, BaseChartDirective],
   templateUrl: './salary.component.html',
   styleUrls: ['./salary.component.css']
 })

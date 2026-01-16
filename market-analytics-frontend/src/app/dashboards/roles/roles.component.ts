@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { BaseChartDirective } from 'ng2-charts';
 import { Observable } from 'rxjs';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { JobTitleCount, SenioritySummary } from '../../core/models/analytics.models';
@@ -7,7 +8,7 @@ import { JobTitleCount, SenioritySummary } from '../../core/models/analytics.mod
 @Component({
   selector: 'app-roles',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, BaseChartDirective],
   templateUrl: './roles.component.html',
   styleUrls: ['./roles.component.css']
 })

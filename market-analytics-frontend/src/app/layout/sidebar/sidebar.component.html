@@ -1,8 +1,63 @@
-<aside class="w-64 bg-gray-50 border-r p-4 h-full">
-  <ul class="space-y-2">
-    <li><a href="#/" class="text-gray-700 hover:text-gray-900">Overview</a></li>
-    <li><a href="#/salary" class="text-gray-700 hover:text-gray-900">Salary</a></li>
-    <li><a href="#/companies" class="text-gray-700 hover:text-gray-900">Companies</a></li>
-    <li><a href="#/roles" class="text-gray-700 hover:text-gray-900">Roles</a></li>
-  </ul>
+<!-- Mobile overlay (visible when `open` is true) -->
+  <div *ngIf="open" class="fixed inset-0 z-40 md:hidden">
+  <div class="absolute inset-0 bg-black/50" (click)="onClose()"></div>
+  <aside class="absolute left-0 top-0 bottom-0 w-64 bg-white text-slate-800 p-4 border-r border-gray-200">
+    <nav class="space-y-1">
+      <a routerLink="/" routerLinkActive="bg-blue-50 text-blue-600" [routerLinkActiveOptions]="{ exact: true }" (click)="onClose()" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50">
+        <span class="material-icons text-current">dashboard</span>
+        <span class="truncate">Overview</span>
+      </a>
+      <a routerLink="/salary" routerLinkActive="bg-blue-50 text-blue-600" (click)="onClose()" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50">
+        <span class="material-icons text-current">monetization_on</span>
+        <span class="truncate">Salary</span>
+      </a>
+      <a routerLink="/companies" routerLinkActive="bg-blue-50 text-blue-600" (click)="onClose()" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50">
+        <span class="material-icons text-current">business</span>
+        <span class="truncate">Companies</span>
+      </a>
+      <a routerLink="/roles" routerLinkActive="bg-blue-50 text-blue-600" (click)="onClose()" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50">
+        <span class="material-icons text-current">work_outline</span>
+        <span class="truncate">Roles</span>
+      </a>
+    </nav>
+  </aside>
+</div>
+
+<!-- Desktop sidebar (always visible on md+) -->
+<aside [class.hidden]="false" class="hidden md:flex md:flex-col bg-white text-slate-800 p-4 h-screen border-r border-gray-200"
+  [class.w-64]="!collapsed" [class.w-20]="collapsed">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <div class="text-sm font-semibold text-slate-800" *ngIf="!collapsed">Navigation</div>
+    </div>
+    <button class="p-1 rounded hover:bg-gray-200" (click)="onToggleCollapse()" aria-label="Toggle collapse">
+      <img src="/assets/images/sidebar-toggle-nav-side-aside-svgrepo-com.svg" class="w-5 h-5" alt="Toggle navigation" />
+    </button>
+  </div>
+
+  <nav class="flex-1 space-y-1">
+    <a routerLink="/" routerLinkActive="bg-blue-50 text-blue-600" [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50 transition-colors duration-200">
+      <span class="material-icons text-current">dashboard</span>
+      <span *ngIf="!collapsed" class="truncate">Overview</span>
+    </a>
+
+    <a routerLink="/salary" routerLinkActive="bg-blue-50 text-blue-600" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50 transition-colors duration-200">
+      <span class="material-icons text-current">monetization_on</span>
+      <span *ngIf="!collapsed" class="truncate">Salary</span>
+    </a>
+
+    <a routerLink="/companies" routerLinkActive="bg-blue-50 text-blue-600" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50 transition-colors duration-200">
+      <span class="material-icons text-current">business</span>
+      <span *ngIf="!collapsed" class="truncate">Companies</span>
+    </a>
+
+    <a routerLink="/roles" routerLinkActive="bg-blue-50 text-blue-600" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-blue-50 transition-colors duration-200">
+      <span class="material-icons text-current">work_outline</span>
+      <span *ngIf="!collapsed" class="truncate">Roles</span>
+    </a>
+  </nav>
+
+  <div class="mt-8 text-xs text-slate-400" *ngIf="!collapsed">© 2026</div>
+  <div class="mt-8 text-xs text-slate-400" *ngIf="collapsed">©</div>
+  
 </aside>

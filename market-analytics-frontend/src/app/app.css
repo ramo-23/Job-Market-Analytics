@@ -1,0 +1,9 @@
+/* Shift main content to account for fixed sidebar on medium+ screens.
+	 The `--sidebar-width` CSS variable is provided by the host template and
+	 updated when the sidebar is collapsed. Default to 0 for small screens. */
+@media (min-width: 768px) {
+	main {
+		margin-left: var(--sidebar-width, 0px);
+		transition: margin-left 200ms ease;
+	}
+}

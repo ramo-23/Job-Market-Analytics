@@ -1,1 +1,19 @@
 @import 'tailwindcss';
+
+/* Ensure layout fills the viewport so sidebar with `h-screen` works reliably */
+html, body, app-root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Roboto, "Helvetica Neue", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure the Angular root element also stretches its children */
+app-root {
+	display: block;
+	min-height: 100%;
+}

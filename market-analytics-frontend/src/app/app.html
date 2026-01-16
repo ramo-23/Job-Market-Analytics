@@ -1,9 +1,9 @@
-<app-navbar></app-navbar>
+<div class="min-h-screen bg-white" [style.--sidebar-width.px]="isSidebarCollapsed ? 80 : 256">
+    <div class="md:fixed md:inset-y-0 md:left-0" [style.width.px]="isSidebarCollapsed ? 80 : 256">
+        <app-sidebar [open]="isSidebarOpen" [collapsed]="isSidebarCollapsed" (close)="isSidebarOpen = false" (toggleCollapse)="isSidebarCollapsed = !isSidebarCollapsed"></app-sidebar>
+    </div>
 
-<div class="flex min-h-screen bg-gray-100">
-	<app-sidebar></app-sidebar>
-
-	<main class="flex-1 p-6">
-		<router-outlet></router-outlet>
-	</main>
+    <main class="ml-0 p-6 min-w-0 overflow-auto">
+        <router-outlet></router-outlet>
+    </main>
 </div>

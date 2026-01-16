@@ -1,24 +1,133 @@
-<div class="p-6">
-  <h2 class="text-2xl font-semibold mb-4">Companies</h2>
+<div class="p-6 max-w-6xl mx-auto">
+  <header class="mb-6">
+    <h1 class="text-2xl md:text-3xl font-semibold text-gray-800">Companies</h1>
+    <p class="text-sm text-gray-500 mt-1">Top employers and company-level insights.</p>
+  </header>
 
-  <section>
-    <h3 class="text-lg font-medium mb-2">Top Companies</h3>
-    <ul class="space-y-2">
-      <li *ngFor="let c of (topCompanies$ | async)" class="bg-white p-3 rounded shadow flex items-center justify-between">
-        <div>
-          <div class="font-medium">{{ c.name }}</div>
-          <div class="text-sm text-gray-500">{{ c.city }}, {{ c.state }}</div>
-        </div>
-        <div class="text-right">
-          <div class="text-sm text-gray-500">Open Positions</div>
-          <div class="font-semibold">{{ c.openPositions || 0 }}</div>
-        </div>
-      </li>
-    </ul>
-  </section>
+  <section class="grid grid-cols-1 gap-6">
+    <div class="bg-white shadow-sm rounded-lg p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-medium text-gray-800">Top Companies by Job Count</h2>
+        <div class="text-sm text-gray-500">Top 50</div>
+      </div>
 
-  <section class="mt-6">
-    <h3 class="text-lg font-medium mb-2">Company Size Distribution</h3>
-    <div class="border border-dashed rounded h-48 flex items-center justify-center text-gray-400">Size distribution chart placeholder</div>
+      <div class="overflow-x-auto min-w-0">
+        <div class="rounded-lg border border-gray-200 overflow-hidden">
+          <table class="w-full table-auto text-base bg-white">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Rating</th>
+                <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Jobs</th>
+                <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Salary Range</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-100">
+              <ng-container *ngIf="pagedCompanies$ | async as companies; else loading">
+                <tr *ngFor="let c of companies" class="hover:bg-gray-50 transition-colors duration-150">
+                  <td class="px-4 py-3 text-gray-800">
+                    <div class="font-medium truncate">{{ c.company_name }}</div>
+                  </td>
+                  <td class="px-4 py-3 text-right text-black font-semibold">{{ c.avg_rating || '—' }}</td>
+                  <td class="px-4 py-3 text-right text-gray-700">{{ c.job_count }}</td>
+                  <td class="px-4 py-3 text-right text-gray-800 font-medium">
+                    {{ c.min_salary_offered ? (c.min_salary_offered | currency) : '—' }}
+                    <span class="mx-1">—</span>
+                    {{ c.max_salary_offered ? (c.max_salary_offered | currency) : '—' }}
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-template #loading>
+                <tr>
+                  <td class="px-4 py-6 text-gray-500" colspan="4">Loading companies…</td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-3 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div class="text-sm text-gray-500">
+            <ng-container *ngIf="displayRange$ | async as dr">
+              Showing {{ ((dr.page - 1) * dr.size) + 1 }}–{{ (dr.page * dr.size) > dr.total ? dr.total : (dr.page * dr.size) }} of {{ dr.total }}
+            </ng-container>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-sm text-gray-500">Rows:</label>
+              <div class="relative inline-block z-50 overflow-visible">
+                <button type="button" class="inline-flex items-center justify-between w-20 px-3 py-1 text-sm rounded-md bg-white border border-gray-300 shadow-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-200" aria-haspopup="listbox" [attr.aria-expanded]="rowsOpen" (click)="openRowsButton($event)">
+                  <span class="truncate">
+                    <ng-container *ngIf="pageSize$ | async as ps">{{ ps }}</ng-container>
+                  </span>
+                  <svg class="ml-2 h-4 w-4 text-gray-400" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <ul *ngIf="rowsOpen" role="listbox" tabindex="-1" [ngStyle]="rowsMenuStyle" class="bg-white border border-gray-200 rounded-md shadow-lg py-1">
+                  <li *ngFor="let s of pageSizes" role="option" (click)="choosePageSize(s)" class="px-3 py-2 text-sm cursor-pointer hover:bg-indigo-50 hover:text-gray-900" [class.font-semibold]="(pageSize$ | async) === s" [class.bg-indigo-600]="(pageSize$ | async) === s" [class.text-white]="(pageSize$ | async) === s">
+                    {{ s }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-md shadow-sm px-2 py-1">
+              <button
+                class="px-3 py-1 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+                (click)="prevPage()"
+                [disabled]="((page$ | async) ?? 0) <= 1"
+                aria-label="Previous page">
+                Prev
+              </button>
+
+              <div class="px-3 text-sm text-gray-700 font-medium">
+                <ng-container *ngIf="page$ | async as p">
+                  <ng-container *ngIf="totalPages$ | async as tp">{{ p }} / {{ tp }}</ng-container>
+                </ng-container>
+              </div>
+
+              <button
+                class="px-3 py-1 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
+                (click)="nextPage()"
+                [disabled]="((page$ | async) ?? 0) >= ((totalPages$ | async) ?? 0)"
+                aria-label="Next page">
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white shadow-sm rounded-lg p-6">
+          <h3 class="text-lg font-medium text-gray-800 mb-4">Company Size vs Avg Salary</h3>
+          <div class="h-64">
+            <canvas baseChart
+              [data]="companySizeChartData"
+              [options]="companySizeChartOptions"
+              [type]="'bar'"
+              aria-label="Company size average salary chart"
+              role="img">
+            </canvas>
+          </div>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-lg p-6">
+          <h3 class="text-lg font-medium text-gray-800 mb-4">Ownership Type vs Avg Salary</h3>
+          <div class="h-64">
+            <canvas baseChart
+              [data]="ownershipChartData"
+              [options]="ownershipChartOptions"
+              [type]="'bar'"
+              aria-label="Ownership type average salary chart"
+              role="img">
+            </canvas>
+          </div>
+        </div>
+      </div>
   </section>
 </div>

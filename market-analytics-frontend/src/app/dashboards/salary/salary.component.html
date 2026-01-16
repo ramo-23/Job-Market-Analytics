@@ -1,30 +1,70 @@
-<div class="p-6">
-  <h2 class="text-2xl font-semibold mb-4">Salary Insights</h2>
+<div class="p-6 max-w-7xl mx-auto">
+  <header class="mb-6">
+    <h1 class="text-2xl md:text-3xl font-semibold text-gray-800">Salary Insights</h1>
+    <p class="text-sm text-gray-500 mt-1">Explore compensation patterns by geography, role, and seniority.</p>
+  </header>
 
-  <div class="grid grid-cols-3 gap-4">
-    <div>
-      <h3 class="text-md font-medium mb-2">By State</h3>
-      <ul class="space-y-2">
-        <li *ngFor="let row of (byState$ | async)" class="bg-white p-3 rounded shadow flex justify-between">
-          <span>{{ row.location }}</span>
-          <span class="font-semibold">{{ row.averageSalary | currency }}</span>
-        </li>
-      </ul>
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white shadow-sm rounded-lg p-6">
+      <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by State</h2>
+      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
     </div>
 
-    <div>
-      <h3 class="text-md font-medium mb-2">By City</h3>
-      <div class="border border-dashed rounded h-48 flex items-center justify-center text-gray-400">City chart placeholder</div>
+    <div class="bg-white shadow-sm rounded-lg p-6">
+      <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by City</h2>
+      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
     </div>
 
-    <div>
-      <h3 class="text-md font-medium mb-2">By Role</h3>
-      <ul class="space-y-2">
-        <li *ngFor="let r of (byRole$ | async)" class="bg-white p-3 rounded shadow flex justify-between">
-          <span>{{ r.role }}</span>
-          <span class="font-semibold">{{ r.averageSalary | currency }}</span>
-        </li>
-      </ul>
+    <div class="bg-white shadow-sm rounded-lg p-6">
+      <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by Role</h2>
+      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
     </div>
-  </div>
+
+    <div class="bg-white shadow-sm rounded-lg p-6">
+      <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by Seniority</h2>
+      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
+    </div>
+  </section>
+
+  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white shadow rounded-lg p-4">
+      <h3 class="text-md font-medium text-gray-800 mb-3">Top States (table)</h3>
+      <div class="overflow-x-auto min-w-0">
+        <table class="w-full table-auto text-sm">
+          <thead class="bg-gray-50 text-gray-600">
+            <tr>
+              <th class="px-4 py-2 text-left">State</th>
+              <th class="px-4 py-2 text-right">Avg Salary</th>
+              <th class="px-4 py-2 text-right">Count</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white">
+            <tr>
+              <td class="px-4 py-4 text-gray-500" colspan="3">Data from API will populate this table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded-lg p-4">
+      <h3 class="text-md font-medium text-gray-800 mb-3">Top Roles (table)</h3>
+      <div class="overflow-x-auto min-w-0">
+        <table class="w-full table-auto text-sm">
+          <thead class="bg-gray-50 text-gray-600">
+            <tr>
+              <th class="px-4 py-2 text-left">Role</th>
+              <th class="px-4 py-2 text-right">Avg Salary</th>
+              <th class="px-4 py-2 text-right">Count</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white">
+            <tr>
+              <td class="px-4 py-4 text-gray-500" colspan="3">Data from API will populate this table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 </div>
