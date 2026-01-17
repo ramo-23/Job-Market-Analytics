@@ -4,34 +4,62 @@
   <ng-container *ngIf="kpis$ | async as k">
     <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6" role="region" aria-live="polite" aria-label="Key performance indicators">
       <div class="bg-white rounded-lg p-6 border border-gray-200">
-        <p class="text-sm font-medium text-gray-500">Total Jobs</p>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-md flex items-center justify-center bg-indigo-50 text-indigo-600" aria-hidden>
+            <span class="material-icons">business_center</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-500 truncate">Total Jobs</p>
             <p class="mt-2 text-2xl md:text-4xl font-bold text-black" aria-label="Total jobs count">{{ totalJobs | number }}</p>
+          </div>
+        </div>
       </div>
 
       <div class="bg-white rounded-lg p-6 border border-gray-200">
-        <p class="text-sm font-medium text-gray-500">Average Salary</p>
-          <div class="mt-2 text-xl md:text-2xl font-normal text-gray-800">
-          <ng-container *ngIf="(computedAvgMidpointSalary || 0) > 0; else showKpiAvg">
-            <span class="font-semibold text-black" aria-label="Computed average midpoint salary">{{ computedAvgMidpointSalary | currency }}</span>
-          </ng-container>
-          <ng-template #showKpiAvg>
-            <ng-container *ngIf="(k.averageSalary || 0) > 0; else noAvg">
-              <span class="font-semibold text-black" aria-label="KPI average salary">{{ k.averageSalary | currency }}</span>
-            </ng-container>
-          </ng-template>
-          <ng-template #noAvg>—</ng-template>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-md flex items-center justify-center bg-emerald-50 text-emerald-600" aria-hidden>
+            <span class="material-icons">attach_money</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-500 truncate">Average Salary</p>
+            <div class="mt-2 text-xl md:text-2xl font-normal text-gray-800">
+              <ng-container *ngIf="(computedAvgMidpointSalary || 0) > 0; else showKpiAvg">
+                <span class="font-semibold text-black" aria-label="Computed average midpoint salary">{{ computedAvgMidpointSalary | currency }}</span>
+              </ng-container>
+              <ng-template #showKpiAvg>
+                <ng-container *ngIf="(k.averageSalary || 0) > 0; else noAvg">
+                  <span class="font-semibold text-black" aria-label="KPI average salary">{{ k.averageSalary | currency }}</span>
+                </ng-container>
+              </ng-template>
+              <ng-template #noAvg>—</ng-template>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="bg-white rounded-lg p-5 border border-gray-200">
-        <p class="text-sm font-medium text-gray-500">Top City</p>
-          <p class="mt-2 text-xl md:text-2xl font-bold text-black">{{ topCity ? (topCity.city + ', ' + topCity.state) : '—' }}</p>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-md flex items-center justify-center bg-violet-50 text-violet-600" aria-hidden>
+            <span class="material-icons">location_on</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-500 truncate">Top City</p>
+            <p class="mt-2 text-xl md:text-2xl font-bold text-black">{{ topCity ? (topCity.city + ', ' + topCity.state) : '—' }}</p>
+          </div>
+        </div>
       </div>
 
       <div class="bg-white rounded-lg p-5 border border-gray-200">
-        <p class="text-sm font-medium text-gray-500">Top Company</p>
-        <div class="mt-3">
-            <div class="text-base md:text-lg text-black">{{ topOverall?.company_name || '—' }}</div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-md flex items-center justify-center bg-orange-50 text-orange-600" aria-hidden>
+            <span class="material-icons">star</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-500 truncate">Top Company</p>
+            <div class="mt-3">
+              <div class="text-base md:text-lg font-bold text-black truncate">{{ topOverall?.company_name || '—' }}</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -40,9 +68,8 @@
   <section class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div class="lg:col-span-2 bg-white rounded-lg p-6 border border-gray-200">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="recent-jobs-heading" class="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-800">Recent Jobs — Top 5</h2>
+        <h2 id="recent-jobs-heading" class="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-800">Recent Jobs</h2>
         <div class="flex items-center gap-4">
-          <div class="text-sm text-gray-500">Latest postings</div>
           <a routerLink="/jobs" class="text-sm text-blue-600 hover:underline">View all</a>
         </div>
       </div>
@@ -96,7 +123,9 @@
           <ul class="space-y-2">
             <li *ngFor="let l of locs | slice:0:5" class="flex items-center justify-between rounded-lg p-3">
               <div class="flex items-center gap-3 w-full">
-                <div class="w-2 h-8 bg-blue-50 rounded-full" aria-hidden></div>
+                <div class="w-10 h-10 rounded-md flex items-center justify-center bg-blue-50 text-blue-600" aria-hidden>
+                  <span class="material-icons">location_on</span>
+                </div>
                 <div class="flex-1">
                     <div class="text-base font-medium text-gray-800">{{ l.city }}, {{ l.state }}</div>
                     <div class="mt-2">

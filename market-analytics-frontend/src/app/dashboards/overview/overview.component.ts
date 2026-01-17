@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
+import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { AnalyticsService } from '../../core/services/analytics.service';
@@ -9,7 +10,7 @@ import { OverviewKPI, JobListing, JobsByLocation, SenioritySummary, IndustrySect
 @Component({
   selector: 'app-overview',
   standalone: true,
-  imports: [CommonModule, BaseChartDirective],
+  imports: [CommonModule, BaseChartDirective, RouterModule],
   templateUrl: './overview.component.html',
   styleUrls: ['./overview.component.css']
 })

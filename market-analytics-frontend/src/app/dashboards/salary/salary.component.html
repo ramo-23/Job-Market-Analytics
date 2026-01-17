@@ -7,64 +7,56 @@
   <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div class="bg-white shadow-sm rounded-lg p-6">
       <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by State</h2>
-      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="stateChartData"
+          [options]="stateChartOptions"
+          [type]="'bar'"
+          aria-label="Average salary by state"
+          role="img">
+        </canvas>
+      </div>
     </div>
 
     <div class="bg-white shadow-sm rounded-lg p-6">
       <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by City</h2>
-      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="cityChartData"
+          [options]="chartOptions"
+          [type]="'bar'"
+          aria-label="Average salary by city"
+          role="img">
+        </canvas>
+      </div>
     </div>
 
     <div class="bg-white shadow-sm rounded-lg p-6">
       <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by Role</h2>
-      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="roleChartData"
+          [options]="roleChartOptions"
+          [type]="'bar'"
+          aria-label="Average salary by role"
+          role="img">
+        </canvas>
+      </div>
     </div>
 
     <div class="bg-white shadow-sm rounded-lg p-6">
       <h2 class="text-xl font-medium text-gray-800 mb-4">Avg Salary by Seniority</h2>
-      <div class="border border-dashed rounded-lg h-64 flex items-center justify-center text-gray-400">Bar chart placeholder</div>
-    </div>
-  </section>
-
-  <section class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <div class="bg-white shadow rounded-lg p-4">
-      <h3 class="text-md font-medium text-gray-800 mb-3">Top States (table)</h3>
-      <div class="overflow-x-auto min-w-0">
-        <table class="w-full table-auto text-sm">
-          <thead class="bg-gray-50 text-gray-600">
-            <tr>
-              <th class="px-4 py-2 text-left">State</th>
-              <th class="px-4 py-2 text-right">Avg Salary</th>
-              <th class="px-4 py-2 text-right">Count</th>
-            </tr>
-          </thead>
-          <tbody class="bg-white">
-            <tr>
-              <td class="px-4 py-4 text-gray-500" colspan="3">Data from API will populate this table.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="bg-white shadow rounded-lg p-4">
-      <h3 class="text-md font-medium text-gray-800 mb-3">Top Roles (table)</h3>
-      <div class="overflow-x-auto min-w-0">
-        <table class="w-full table-auto text-sm">
-          <thead class="bg-gray-50 text-gray-600">
-            <tr>
-              <th class="px-4 py-2 text-left">Role</th>
-              <th class="px-4 py-2 text-right">Avg Salary</th>
-              <th class="px-4 py-2 text-right">Count</th>
-            </tr>
-          </thead>
-          <tbody class="bg-white">
-            <tr>
-              <td class="px-4 py-4 text-gray-500" colspan="3">Data from API will populate this table.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="seniorityChartData"
+          [options]="seniorityChartOptions"
+          [type]="'bar'"
+          aria-label="Average salary by seniority"
+          role="img">
+        </canvas>
       </div>
     </div>
   </section>
+
+  <!-- Top States and Top Roles tables removed per design request -->
 </div>
